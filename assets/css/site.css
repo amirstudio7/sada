@@ -89,7 +89,7 @@ p:last-child { margin-bottom: 0; }
 html[dir="rtl"] .eyebrow { letter-spacing: .02em; }
 .eyebrow::before { content: ""; width: 26px; height: 3px; background: var(--coral); flex: none; }
 
-.h-xl { font-size: clamp(2.6rem, 7vw, 5.6rem); }
+.h-xl { font-size: clamp(2.05rem, 6.4vw, 5.4rem); }
 .h-l  { font-size: clamp(2.1rem, 5vw, 3.8rem); }
 .h-m  { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 
@@ -701,3 +701,8 @@ html[dir="rtl"] .stat span { letter-spacing: .01em; }
 /* svg map labels */
 .map-label { font-family: 'Rubik', sans-serif; font-size: 19px; font-weight: 700; fill: var(--ink); letter-spacing: .02em; }
 .map-note { font-family: 'Rubik', sans-serif; font-size: 15px; fill: #57534B; }
+
+/* keep the sticky plan bar from covering the footer on small screens */
+@media (max-width: 1080px) {
+  body:has(.mobile-plan-bar[data-visible="true"]) .site-footer { padding-bottom: 96px; }
+}

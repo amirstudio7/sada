@@ -34,7 +34,7 @@
       if (state.name) rows += '<div><span>' + (L === 'en' ? 'Name' : 'الاسم') + '</span><span>' + state.name + '</span></div>';
       if (state.email) rows += '<div><span>' + (L === 'en' ? 'Email' : 'البريد') + '</span><span style="direction:ltr">' + state.email + '</span></div>';
       rows += '<div class="total"><span>' + (L === 'en' ? 'Total (VAT included)' : 'الإجمالي (شامل الضريبة)') + '</span><span>' + money(total) + '</span></div>';
-      rows += '<div><span>' + (L === 'en' ? 'Charged today' : 'المخصوم اليوم') + '</span><span>' + (L === 'en' ? 'SAR 0 — demo' : '٠ ريال — تجريبي') + '</span></div>';
+      rows += '<div><span>' + (L === 'en' ? 'Charged today' : 'المخصوم اليوم') + '</span><span>' + (L === 'en' ? 'SAR 0 (demo)' : '٠ ريال (تجريبي)') + '</span></div>';
       return rows;
     }
 
@@ -45,7 +45,18 @@
       return opt ? opt.textContent : '';
     }
 
+    function localiseOptions() {
+      var sel = document.getElementById('co-day');
+      if (!sel) return;
+      var L = S.lang();
+      Array.prototype.forEach.call(sel.options, function (o) {
+        var v = L === 'en' ? o.getAttribute('data-en') : o.getAttribute('data-ar');
+        if (v) o.textContent = v;
+      });
+    }
+
     function refresh() {
+      localiseOptions();
       if (qtyOut) qtyOut.textContent = S.lang() === 'en' ? String(state.qty) : S.toArabicDigits(state.qty);
       if (tierLabel) tierLabel.textContent = state.tierLabel;
       var s1 = document.getElementById('co-summary-1');
@@ -138,6 +149,7 @@
     var again = document.getElementById('co-again');
     if (again) again.addEventListener('click', function () { go(1); });
 
-    document.addEventListener('sada:lang', function () { if (dlg.open) refresh(); });
+    localiseOptions();
+    document.addEventListener('sada:lang', function () { refresh(); });
   });
 })();
