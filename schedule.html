@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-page="schedule.html"
+      data-title-ar="الجدول وخطتي · صدى ٢٠٢٧" data-title-en="Timetable and my plan · SADA 2027"
+      data-desc-ar="جدول صدى الكامل لكل المسارح، مع باني خطة شخصي ينبّهك عند التعارض ويطبع خطتك." data-desc-en="The full SADA timetable for every stage, with a personal plan builder that flags clashes and prints your night.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الجدول وخطتي · صدى ٢٠٢٧</title>
+<meta name="description" content="جدول صدى الكامل لكل المسارح، مع باني خطة شخصي ينبّهك عند التعارض ويطبع خطتك.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADA / صدى">
+<meta property="og:title" content="الجدول وخطتي · صدى ٢٠٢٧">
+<meta property="og:description" content="جدول صدى الكامل لكل المسارح، مع باني خطة شخصي ينبّهك عند التعارض ويطبع خطتك.">
+<meta property="og:image" content="https://amirstudio7.github.io/sada/assets/img/hero-crowd.jpg">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0B0C'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23FF3B1F' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23F4EEE3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+(function(){
+  var l = null;
+  try { l = localStorage.getItem('sada.lang'); } catch (e) {}
+  if (l !== 'ar' && l !== 'en') l = 'ar';
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
+})();
+</script>
+
+</head>
+<body>
+<a class="skip" href="#main"><span><span class="ar">تخطَّ إلى المحتوى</span><span class="en">Skip to content</span></span></a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html"><b>صدى</b><span>SADA ’27</span></a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="site-nav" data-aria-ar="القائمة" data-aria-en="Menu">
+      <span></span><span class="visually-hidden">Menu</span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="lineup.html"><span><span class="ar">البرنامج</span><span class="en">LINEUP</span></span></a>
+      <a href="schedule.html" aria-current="page"><span><span class="ar">الجدول</span><span class="en">SCHEDULE</span></span></a>
+      <a href="map.html"><span><span class="ar">الخريطة</span><span class="en">MAP</span></span></a>
+      <a href="tickets.html"><span><span class="ar">التذاكر</span><span class="en">TICKETS</span></span></a>
+      <a href="travel.html"><span><span class="ar">معلومات</span><span class="en">INFO</span></span></a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang-toggle" role="group" aria-label="Language / اللغة">
+        <button type="button" data-lang="ar" aria-pressed="true">ع</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="plan-pill" href="schedule.html#plan" data-plan-pill>
+        <span><span class="ar">خطتي</span><span class="en">MY PLAN</span></span> <strong data-plan-count>0</strong>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow"><span><span class="ar">الجدول</span><span class="en">Timetable</span></span></p>
+    <h1><span><span class="ar">ابنِ ليلتك</span><span class="en">Build your night</span></span></h1>
+    <p class="lead"><span><span class="ar">اختر ما تريد حضوره. الخطة تُحفظ في متصفحك، وتنبّهك إذا تعارض فنانان، ويمكنك مشاركتها أو طباعتها.</span><span class="en">Pick what you want to see. Your plan is saved in this browser, flags any two acts that overlap, and can be shared or printed.</span></span></p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="share-bar" id="share-bar" hidden>
+      <p><span><span class="ar">هذه خطة وصلتك من شخص آخر.</span><span class="en">Someone shared a plan with you.</span></span></p>
+      <button class="btn btn--sm" type="button" id="load-shared"><span><span class="ar">حمّلها</span><span class="en">LOAD IT</span></span></button>
+      <button class="btn btn--sm btn--ghost" type="button" id="dismiss-shared"><span><span class="ar">تجاهل</span><span class="en">DISMISS</span></span></button>
+    </div>
+
+    <div class="day-tabs" role="tablist" aria-label="Day">
+      <button class="chip" type="button" data-day-tab="1" aria-pressed="true"><span><span class="ar">الخميس · ١١ مارس</span><span class="en">THU · 11 MAR</span></span></button><button class="chip" type="button" data-day-tab="2" aria-pressed="false"><span><span class="ar">الجمعة · ١٢ مارس</span><span class="en">FRI · 12 MAR</span></span></button><button class="chip" type="button" data-day-tab="3" aria-pressed="false"><span><span class="ar">السبت · ١٣ مارس</span><span class="en">SAT · 13 MAR</span></span></button>
+    </div>
+
+    <div class="schedule-layout">
+      <div>
+        <div class="tt" id="timetable">
+          <div class="tt__col" data-stage-col="main" style="--col-tint:var(--stage-main)">
+  <div class="tt__colhead">
+    <span class="dot" style="background:var(--stage-main)"></span>
+    <h3><span><span class="ar">الرئيسي</span><span class="en">MAIN</span></span></h3>
+    <span class="cap"><span><span class="ar">٢٤٠٠٠ شخص</span><span class="en">24,000</span></span></span>
+  </div>
+  <div class="tt__list"><button class="tt__slot" type="button" data-act-slot="noor" data-day="1">
+  <span class="tt__time" dir="ltr">17:15<br>18:15</span>
+  <span><span class="tt__name"><span><span class="ar">نُور الشمس</span><span class="en">NOOR ALSHAMS</span></span></span><br><span class="tt__genre"><span><span class="ar">بوب بديل</span><span class="en">alt-pop</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="hdid" data-day="1">
+  <span class="tt__time" dir="ltr">18:45<br>19:45</span>
+  <span><span class="tt__name"><span><span class="ar">حديد</span><span class="en">HDID</span></span></span><br><span class="tt__genre"><span><span class="ar">بوست-روك صناعي</span><span class="en">industrial post-rock</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="layla" data-day="1">
+  <span class="tt__time" dir="ltr">20:15<br>21:30</span>
+  <span><span class="tt__name"><span><span class="ar">ليلى مرّ</span><span class="en">LAYLA MURR</span></span></span><br><span class="tt__genre"><span><span class="ar">تريب-هوب</span><span class="en">trip-hop soul</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="redsea" data-day="1">
+  <span class="tt__time" dir="ltr">22:00<br>23:45</span>
+  <span><span class="tt__name"><span><span class="ar">أوركسترا البحر الأحمر</span><span class="en">RED SEA ORCHESTRA</span></span></span><br><span class="tt__genre"><span><span class="ar">أوركسترالي</span><span class="en">orchestral</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="tayf" data-day="2">
+  <span class="tt__time" dir="ltr">17:15<br>18:15</span>
+  <span><span class="tt__name"><span><span class="ar">طيف</span><span class="en">TAYF</span></span></span><br><span class="tt__genre"><span><span class="ar">سينث-بوب</span><span class="en">synth-pop</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="hail" data-day="2">
+  <span class="tt__time" dir="ltr">18:45<br>19:45</span>
+  <span><span class="tt__name"><span><span class="ar">هَيل</span><span class="en">HAIL</span></span></span><br><span class="tt__genre"><span><span class="ar">هيب-هوب</span><span class="en">hip-hop</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="nadia" data-day="2">
+  <span class="tt__time" dir="ltr">20:15<br>21:30</span>
+  <span><span class="tt__name"><span><span class="ar">نادية خليل</span><span class="en">NADIA KHALIL</span></span></span><br><span class="tt__genre"><span><span class="ar">سول</span><span class="en">soul</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="alraml" data-day="2">
+  <span class="tt__time" dir="ltr">22:00<br>23:45</span>
+  <span><span class="tt__name"><span><span class="ar">الرمل</span><span class="en">ALRAML</span></span></span><br><span class="tt__genre"><span><span class="ar">روك نفسي</span><span class="en">psych rock</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="reem" data-day="3">
+  <span class="tt__time" dir="ltr">17:15<br>18:15</span>
+  <span><span class="tt__name"><span><span class="ar">ريم</span><span class="en">REEM</span></span></span><br><span class="tt__genre"><span><span class="ar">بوب</span><span class="en">pop</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="jisr" data-day="3">
+  <span class="tt__time" dir="ltr">18:45<br>19:45</span>
+  <span><span class="tt__name"><span><span class="ar">جسر</span><span class="en">JISR</span></span></span><br><span class="tt__genre"><span><span class="ar">إلكتروني</span><span class="en">electronic</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="marwa" data-day="3">
+  <span class="tt__time" dir="ltr">20:15<br>21:30</span>
+  <span><span class="tt__name"><span><span class="ar">مروة سعيد</span><span class="en">MARWA SAID</span></span></span><br><span class="tt__genre"><span><span class="ar">إندي عربي</span><span class="en">Arabic indie</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="alghurub" data-day="3">
+  <span class="tt__time" dir="ltr">22:00<br>23:45</span>
+  <span><span class="tt__name"><span><span class="ar">الغروب</span><span class="en">ALGHURUB</span></span></span><br><span class="tt__genre"><span><span class="ar">روك</span><span class="en">stadium rock</span></span></span></span>
+</button></div>
+</div><div class="tt__col" data-stage-col="dune" style="--col-tint:var(--stage-dune)">
+  <div class="tt__colhead">
+    <span class="dot" style="background:var(--stage-dune)"></span>
+    <h3><span><span class="ar">الكثبان</span><span class="en">DUNE</span></span></h3>
+    <span class="cap"><span><span class="ar">٨٠٠٠ شخص</span><span class="en">8,000</span></span></span>
+  </div>
+  <div class="tt__list"><button class="tt__slot" type="button" data-act-slot="tuhalb" data-day="1">
+  <span class="tt__time" dir="ltr">17:45<br>18:45</span>
+  <span><span class="tt__name"><span><span class="ar">طُحلب</span><span class="en">TUHALB</span></span></span><br><span class="tt__genre"><span><span class="ar">بلوز صحراوي</span><span class="en">desert blues</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="mawj" data-day="1">
+  <span class="tt__time" dir="ltr">19:15<br>20:30</span>
+  <span><span class="tt__name"><span><span class="ar">مَوج</span><span class="en">MAWJ</span></span></span><br><span class="tt__genre"><span><span class="ar">هاوس</span><span class="en">house</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="salwa" data-day="1">
+  <span class="tt__time" dir="ltr">21:00<br>22:15</span>
+  <span><span class="tt__name"><span><span class="ar">سَلوى</span><span class="en">SALWA</span></span></span><br><span class="tt__genre"><span><span class="ar">فولك</span><span class="en">indie folk</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="bakhoor" data-day="2">
+  <span class="tt__time" dir="ltr">17:45<br>18:45</span>
+  <span><span class="tt__name"><span><span class="ar">بَخور</span><span class="en">BAKHOOR</span></span></span><br><span class="tt__genre"><span><span class="ar">أفروبيت</span><span class="en">afrobeat</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="misk" data-day="2">
+  <span class="tt__time" dir="ltr">19:15<br>20:30</span>
+  <span><span class="tt__name"><span><span class="ar">مِسك</span><span class="en">MISK</span></span></span><br><span class="tt__genre"><span><span class="ar">آر آند بي</span><span class="en">R&B</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="saheel" data-day="2">
+  <span class="tt__time" dir="ltr">21:00<br>22:15</span>
+  <span><span class="tt__name"><span><span class="ar">صهيل</span><span class="en">SAHEEL</span></span></span><br><span class="tt__genre"><span><span class="ar">جاز عربي</span><span class="en">Arabic jazz</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="tihama" data-day="3">
+  <span class="tt__time" dir="ltr">17:45<br>18:45</span>
+  <span><span class="tt__name"><span><span class="ar">تِهامة</span><span class="en">TIHAMA</span></span></span><br><span class="tt__genre"><span><span class="ar">فولك</span><span class="en">folk</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="nour" data-day="3">
+  <span class="tt__time" dir="ltr">19:15<br>20:30</span>
+  <span><span class="tt__name"><span><span class="ar">نور الدين</span><span class="en">NOUR ELDIN</span></span></span><br><span class="tt__genre"><span><span class="ar">دانسهول</span><span class="en">dancehall</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="suha" data-day="3">
+  <span class="tt__time" dir="ltr">21:00<br>22:15</span>
+  <span><span class="tt__name"><span><span class="ar">سُهى</span><span class="en">SUHA</span></span></span><br><span class="tt__genre"><span><span class="ar">دريم بوب</span><span class="en">dream pop</span></span></span></span>
+</button></div>
+</div><div class="tt__col" data-stage-col="room" style="--col-tint:var(--stage-room)">
+  <div class="tt__colhead">
+    <span class="dot" style="background:var(--stage-room)"></span>
+    <h3><span><span class="ar">غرفة ٠٧</span><span class="en">ROOM 07</span></span></h3>
+    <span class="cap"><span><span class="ar">٢٥٠٠ شخص</span><span class="en">2,500</span></span></span>
+  </div>
+  <div class="tt__list"><button class="tt__slot" type="button" data-act-slot="kathara" data-day="1">
+  <span class="tt__time" dir="ltr">18:30<br>20:00</span>
+  <span><span class="tt__name"><span><span class="ar">كَثافة</span><span class="en">KATHARA</span></span></span><br><span class="tt__genre"><span><span class="ar">تكنو</span><span class="en">techno</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="ghubar" data-day="1">
+  <span class="tt__time" dir="ltr">20:30<br>22:00</span>
+  <span><span class="tt__name"><span><span class="ar">غُبار</span><span class="en">GHUBAR</span></span></span><br><span class="tt__genre"><span><span class="ar">درام آند بيس</span><span class="en">drum & bass</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="zeroseven" data-day="1">
+  <span class="tt__time" dir="ltr">22:30<br>00:15</span>
+  <span><span class="tt__name"><span><span class="ar">صفر سبعة</span><span class="en">ZERO SEVEN</span></span></span><br><span class="tt__genre"><span><span class="ar">أمبينت</span><span class="en">ambient</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="dajij" data-day="2">
+  <span class="tt__time" dir="ltr">18:30<br>20:00</span>
+  <span><span class="tt__name"><span><span class="ar">ضجيج</span><span class="en">DAJIJ</span></span></span><br><span class="tt__genre"><span><span class="ar">هارد تكنو</span><span class="en">hard techno</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="qubba" data-day="2">
+  <span class="tt__time" dir="ltr">20:30<br>22:00</span>
+  <span><span class="tt__name"><span><span class="ar">قُبّة</span><span class="en">QUBBA</span></span></span><br><span class="tt__genre"><span><span class="ar">بيس</span><span class="en">bass</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="layl24" data-day="2">
+  <span class="tt__time" dir="ltr">22:30<br>00:15</span>
+  <span><span class="tt__name"><span><span class="ar">ليل ٢٤</span><span class="en">LAYL 24</span></span></span><br><span class="tt__genre"><span><span class="ar">بريكس</span><span class="en">breaks</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="rasd" data-day="3">
+  <span class="tt__time" dir="ltr">18:30<br>20:00</span>
+  <span><span class="tt__name"><span><span class="ar">رَصد</span><span class="en">RASD</span></span></span><br><span class="tt__genre"><span><span class="ar">إلكترو</span><span class="en">electro</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="khayt" data-day="3">
+  <span class="tt__time" dir="ltr">20:30<br>22:00</span>
+  <span><span class="tt__name"><span><span class="ar">خيط</span><span class="en">KHAYT</span></span></span><br><span class="tt__genre"><span><span class="ar">مينيمال</span><span class="en">minimal</span></span></span></span>
+</button><button class="tt__slot" type="button" data-act-slot="alfajr" data-day="3">
+  <span class="tt__time" dir="ltr">22:30<br>00:15</span>
+  <span><span class="tt__name"><span><span class="ar">الفجر</span><span class="en">ALFAJR</span></span></span><br><span class="tt__genre"><span><span class="ar">ترانس</span><span class="en">trance</span></span></span></span>
+</button></div>
+</div>
+        </div>
+        <p class="mono" style="margin-top:16px;color:#57534B"><span><span class="ar">الأوقات بتوقيت السعودية (UTC+3). الأبواب تُفتح ٣:٠٠ عصرًا كل يوم.</span><span class="en">Times are Saudi local (UTC+3). Gates open 15:00 every day.</span></span></p>
+      </div>
+
+      <aside class="plan-panel" id="plan" aria-labelledby="plan-title">
+        <div class="plan-panel__head">
+          <h2 id="plan-title"><span><span class="ar">خطتي</span><span class="en">My plan</span></span></h2>
+          <span class="plan-panel__count" data-plan-summary><span><span class="ar">٠ فنان</span><span class="en">0 acts</span></span></span>
+        </div>
+        <div class="plan-list" id="plan-list"></div>
+        <div class="plan-actions">
+          <button class="btn btn--sm" type="button" id="share-plan"><span><span class="ar">مشاركة</span><span class="en">SHARE</span></span></button>
+          <button class="btn btn--sm" type="button" id="print-plan"><span><span class="ar">طباعة</span><span class="en">PRINT</span></span></button>
+          <button class="btn btn--sm btn--ghost" type="button" id="clear-plan"><span><span class="ar">مسح</span><span class="en">CLEAR</span></span></button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="print-only" style="margin-top:32px">
+      <h2 style="font-size:22px"><span><span class="ar">خطتي في صدى ٢٠٢٧</span><span class="en">My SADA 2027 plan</span></span></h2>
+      <p style="font-size:13px"><span><span class="ar">١١–١٣ مارس ٢٠٢٧ · ميدان الملح، جدة</span><span class="en">11–13 March 2027 · Salt Field, Jeddah</span></span></p>
+      <div id="print-plan-list"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="mobile-plan-bar" id="mobile-plan-bar" data-visible="false">
+  <strong><span><span class="ar">خطتي</span><span class="en">My plan</span></span> · <span data-plan-count>0</span></strong>
+  <a class="btn btn--sm" href="#plan"><span><span class="ar">عرض</span><span class="en">VIEW</span></span></a>
+</div>
+
+<dialog class="act-dialog" id="act-dialog" aria-labelledby="act-dialog-title">
+  <div class="dialog__head">
+    <h2 class="dialog__title" id="act-dialog-title"><span><span class="ar">الفنان</span><span class="en">Act</span></span></h2>
+    <button class="dialog__close" type="button" data-close-dialog data-aria-ar="إغلاق" data-aria-en="Close">✕</button>
+  </div>
+  <div class="dialog__body" id="act-dialog-body"></div>
+</dialog>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-word">صدى</p>
+      <div class="footer-cols">
+        <div>
+          <h4><span><span class="ar">المهرجان</span><span class="en">Festival</span></span></h4>
+          <ul>
+          <li><a href="lineup.html"><span><span class="ar">البرنامج</span><span class="en">LINEUP</span></span></a></li>
+          <li><a href="schedule.html"><span><span class="ar">الجدول</span><span class="en">SCHEDULE</span></span></a></li>
+          <li><a href="map.html"><span><span class="ar">الخريطة</span><span class="en">MAP</span></span></a></li>
+          <li><a href="tickets.html"><span><span class="ar">التذاكر</span><span class="en">TICKETS</span></span></a></li>
+          <li><a href="travel.html"><span><span class="ar">معلومات</span><span class="en">INFO</span></span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span><span class="ar">معلومات</span><span class="en">Practical</span></span></h4>
+          <ul>
+          <li><a href="travel.html"><span><span class="ar">الوصول</span><span class="en">GETTING THERE</span></span></a></li>
+          <li><a href="accessibility.html"><span><span class="ar">الوصول الشامل</span><span class="en">ACCESSIBILITY</span></span></a></li>
+          <li><a href="bring.html"><span><span class="ar">ماذا تحضر</span><span class="en">WHAT TO BRING</span></span></a></li>
+          <li><a href="rules.html"><span><span class="ar">القواعد</span><span class="en">RULES</span></span></a></li>
+          <li><a href="credits.html"><span><span class="ar">المصادر والحقوق</span><span class="en">Credits</span></span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span><span class="ar">تواصل</span><span class="en">Contact</span></span></h4>
+          <ul>
+            <li><a href="mailto:hello@sadafest.example">hello@sadafest.example</a></li>
+            <li><a href="travel.html#contact"><span><span class="ar">فريق الوصول</span><span class="en">Access team</span></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p><span><span class="ar">مشروع تخيُّلي من تصميم أمير ستوديو. لا يوجد مهرجان فعلي ولا تذاكر للبيع.</span><span class="en">A fictional concept by Amir Studio. No real festival, no tickets for sale.</span></span></p>
+      <p><span><span class="ar">جدة، المملكة العربية السعودية</span><span class="en">Jeddah, Saudi Arabia</span></span></p>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="acts-data">[{"id": "noor", "ar": "نُور الشمس", "en": "NOOR ALSHAMS", "gar": "بوب بديل", "gen": "alt-pop", "oar": "جدة", "oen": "Jeddah", "day": 1, "stage": "main", "start": "17:15", "end": "18:15", "img": "act-singer-f1", "bioar": "بدأت تغنّي في أعراس جدة وهي في الرابعة عشرة، وتكتب الآن أغاني عن البحر من غرفة تطلّ على ميناء. فرقتها الخماسية تحوّل البوب إلى شيء مالح ومتعب قليلًا.", "bioen": "She started singing at Jeddah weddings at fourteen; now she writes about the sea from a room above the port. Her five-piece turns pop into something salty and slightly worn out."}, {"id": "hdid", "ar": "حديد", "en": "HDID", "gar": "بوست-روك صناعي", "gen": "industrial post-rock", "oar": "الإسكندرية", "oen": "Alexandria", "day": 1, "stage": "main", "start": "18:45", "end": "19:45", "img": "act-guitar", "bioar": "ثلاثة أشقاء نشأوا بين ورشة حدادة ومسجّل كاسيت. يعزفون على قضبان حديد ويرفضون التصوير بالفيديو، ويقولون إن الصوت يكفي.", "bioen": "Three brothers raised between a metal workshop and a cassette recorder. They play on steel bars, refuse to be filmed, and say the sound is enough."}, {"id": "layla", "ar": "ليلى مرّ", "en": "LAYLA MURR", "gar": "تريب-هوب", "gen": "trip-hop soul", "oar": "بيروت", "oen": "Beirut", "day": 1, "stage": "main", "start": "20:15", "end": "21:30", "img": null, "bioar": "صوتها منخفض وأقرب إلى الحديث منه إلى الغناء. تسجّل في مطبخها وتضع فيه الميكروفون بين أكواب الشاي، وهذا مسموع.", "bioen": "Her voice sits low, closer to talking than singing. She records in her kitchen with the mic between tea glasses, and you can hear it."}, {"id": "redsea", "ar": "أوركسترا البحر الأحمر", "en": "RED SEA ORCHESTRA", "gar": "أوركسترالي", "gen": "orchestral", "oar": "جدة", "oen": "Jeddah", "day": 1, "stage": "main", "start": "22:00", "end": "23:45", "img": "act-violin", "bioar": "أربعون عازفًا من معاهد جدة والرياض، يقودهم عازف كمان كان يعزف في الأفراح قبل أن يقرّر أن الأوركسترا يمكن أن تكون صاخبة. يقدّمون في صدى عملاً جديدًا من ثلاث حركات عن الملح.", "bioen": "Forty players from Jeddah and Riyadh conservatories, led by a violinist who played weddings until he decided an orchestra could be loud. They premiere a new three-movement work about salt at SADA."}, {"id": "tuhalb", "ar": "طُحلب", "en": "TUHALB", "gar": "بلوز صحراوي", "gen": "desert blues", "oar": "الرياض", "oen": "Riyadh", "day": 1, "stage": "dune", "start": "17:45", "end": "18:45", "img": "act-oud", "bioar": "عود وكهرباء وطبول من حاويات. يسمّون موسيقاهم «بلوز نجد» ويعزفون بسرعة أبطأ مما ينبغي، وهذا هو المقصود.", "bioen": "Oud, electricity and drums built from shipping containers. They call it Najdi blues and play slower than they should, on purpose."}, {"id": "mawj", "ar": "مَوج", "en": "MAWJ", "gar": "هاوس", "gen": "house", "oar": "دبي", "oen": "Dubai", "day": 1, "stage": "dune", "start": "19:15", "end": "20:30", "img": "act-dj-m", "bioar": "منسّق قضى عشر سنوات يعزف في فنادق، ثم قرّر أن يخرج إلى الهواء الطلق. مجموعته من التسجيلات البحرينية والكويتية القديمة أصلية بالكامل.", "bioen": "A DJ who spent ten years in hotel lobbies before deciding to play outside. His sets are built entirely from old Bahraini and Kuwaiti records."}, {"id": "salwa", "ar": "سَلوى", "en": "SALWA", "gar": "فولك", "gen": "indie folk", "oar": "القاهرة", "oen": "Cairo", "day": 1, "stage": "dune", "start": "21:00", "end": "22:15", "img": null, "bioar": "تكتب عن القطارات والمكاتب والانتظار. تعزف وحدها في العادة، وفي صدى تجرب أول مرة أن تلعب مع فرقة كاملة.", "bioen": "She writes about trains, offices and waiting. Usually she plays alone; at SADA she plays with a full band for the first time."}, {"id": "kathara", "ar": "كَثافة", "en": "KATHARA", "gar": "تكنو", "gen": "techno", "oar": "عمّان", "oen": "Amman", "day": 1, "stage": "room", "start": "18:30", "end": "20:00", "img": "act-synth", "bioar": "مهندس صوت بنى وحدة تخليق من أجزاء مكيّف قديم. كل ضربة في مجموعته مسجّلة من غرفة فارغة.", "bioen": "A sound engineer who built a modular rig out of an old air-conditioner's parts. Every kick in her set was recorded in an empty room."}, {"id": "ghubar", "ar": "غُبار", "en": "GHUBAR", "gar": "درام آند بيس", "gen": "drum & bass", "oar": "جدة", "oen": "Jeddah", "day": 1, "stage": "room", "start": "20:30", "end": "22:00", "img": "act-drummer", "bioar": "عازف طبول تحوّل إلى صناعة الإيقاع بعد إصابة في المعصم. يعزف الآن على طبول حقيقية فوق مسارات إلكترونية، والنتيجة أعلى مما تتوقّع.", "bioen": "A drummer who moved to production after a wrist injury. He now plays a live kit over electronic tracks, and the result is louder than you expect."}, {"id": "zeroseven", "ar": "صفر سبعة", "en": "ZERO SEVEN", "gar": "أمبينت", "gen": "ambient", "oar": "جدة", "oen": "Jeddah", "day": 1, "stage": "room", "start": "22:30", "end": "00:15", "img": null, "bioar": "مشروع بلا اسم حقيقي: شخص واحد، وشريط، وساعة. يعزف ساعة كاملة بلا إيقاع ثم يوقف كل شيء دفعة واحدة.", "bioen": "A project with no real name: one person, one tape, one hour. Plays a full hour without a beat, then stops everything at once."}, {"id": "tayf", "ar": "طيف", "en": "TAYF", "gar": "سينث-بوب", "gen": "synth-pop", "oar": "جدة", "oen": "Jeddah", "day": 2, "stage": "main", "start": "17:15", "end": "18:15", "img": null, "bioar": "ثنائي يصنع أغاني حب عن طريق الخطأ. يستخدمون آلات من الثمانينيات لأنها الوحيدة التي وجدوها تعمل في المستودع.", "bioen": "A duo who write love songs by accident. They use eighties machines because those were the only ones still working in the warehouse."}, {"id": "hail", "ar": "هَيل", "en": "HAIL", "gar": "هيب-هوب", "gen": "hip-hop", "oar": "الرياض", "oen": "Riyadh", "day": 2, "stage": "main", "start": "18:45", "end": "19:45", "img": "act-rapper", "bioar": "بدأ يوزّع أشرطته في مواقف السيارات، والآن يملأ المسارح. قافية كثيفة ولهجة نجدية لا يعتذر عنها.", "bioen": "He handed out tapes in car parks; now he fills rooms. Dense rhymes in a Najdi accent he does not apologise for."}, {"id": "nadia", "ar": "نادية خليل", "en": "NADIA KHALIL", "gar": "سول", "gen": "soul", "oar": "الخرطوم", "oen": "Khartoum", "day": 2, "stage": "main", "start": "20:15", "end": "21:30", "img": null, "bioar": "مغنية نشأت على تسجيلات أم كلثوم وأشرطة الشارع السوداني في الوقت نفسه. فرقتها من تسعة عازفين، والهورن سكشن فيها يستحق الحضور وحده.", "bioen": "Raised on Oum Kulthum records and Sudanese street cassettes at the same time. Her nine-piece band's horn section is worth the ticket alone."}, {"id": "alraml", "ar": "الرمل", "en": "ALRAML", "gar": "روك نفسي", "gen": "psych rock", "oar": "الدار البيضاء", "oen": "Casablanca", "day": 2, "stage": "main", "start": "22:00", "end": "23:45", "img": null, "bioar": "أربعة أصدقاء من حي شعبي، يلعبون روكًا طويلًا ومتشعّبًا بالعربية والفرنسية. حفلاتهم معروفة بأنها تنتهي متأخرة جدًا.", "bioen": "Four friends from a working-class neighbourhood playing long, tangled rock in Arabic and French. Their sets are known for ending very late."}, {"id": "bakhoor", "ar": "بَخور", "en": "BAKHOOR", "gar": "أفروبيت", "gen": "afrobeat", "oar": "جدة", "oen": "Jeddah", "day": 2, "stage": "dune", "start": "17:45", "end": "18:45", "img": null, "bioar": "فرقة من إحدى عشرة قطعة تجمع الإيقاع السوداني بالغناء الحجازي. تأسست في صالة أفراح، وما زالوا يعزفون كأنهم فيها.", "bioen": "An eleven-piece that puts Sudanese rhythm under Hijazi melody. Formed in a wedding hall, and they still play like they are in one."}, {"id": "misk", "ar": "مِسك", "en": "MISK", "gar": "آر آند بي", "gen": "R&B", "oar": "الرياض", "oen": "Riyadh", "day": 2, "stage": "dune", "start": "19:15", "end": "20:30", "img": "act-singer-m1", "bioar": "يغنّي بصوت هادئ عن أشياء غير هادئة. يعمل نهارًا في صيدلية ويكتب ليلًا، ويقول إن هذا أفضل جدول لكاتب أغاني.", "bioen": "Sings quietly about unquiet things. He works days in a pharmacy and writes at night, and says it is the best schedule a songwriter can have."}, {"id": "saheel", "ar": "صهيل", "en": "SAHEEL", "gar": "جاز عربي", "gen": "Arabic jazz", "oar": "القاهرة", "oen": "Cairo", "day": 2, "stage": "dune", "start": "21:00", "end": "22:15", "img": "act-sax", "bioar": "عازف ساكسوفون درس في القاهرة وعاد ليعزف المقام على آلة غربية. خمسته تعيد قراءة القوالب القديمة بمنطق الجاز.", "bioen": "A saxophonist who studied in Cairo and came back to play maqam on a Western horn. His quintet rereads old forms with a jazz logic."}, {"id": "dajij", "ar": "ضجيج", "en": "DAJIJ", "gar": "هارد تكنو", "gen": "hard techno", "oar": "بيروت", "oen": "Beirut", "day": 2, "stage": "room", "start": "18:30", "end": "20:00", "img": null, "bioar": "يصنع موسيقى من ضجيج المصانع والبناء. يقول إنه لا يبحث عن الجمال، بل عن الدقة.", "bioen": "Builds music from factory and construction noise. He says he is not looking for beauty, only precision."}, {"id": "qubba", "ar": "قُبّة", "en": "QUBBA", "gar": "بيس", "gen": "bass", "oar": "جدة", "oen": "Jeddah", "day": 2, "stage": "room", "start": "20:30", "end": "22:00", "img": "act-dj-f", "bioar": "منسّقة من جدة تصنع خطوط بيس ثقيلة ومبطّئة. مجموعتها في صدى مبنية كلها على تسجيلات جدة بين ١٩٧٩ و١٩٨٤.", "bioen": "A Jeddah selector building slow, heavy basslines. Her SADA set is made entirely from Jeddah recordings between 1979 and 1984."}, {"id": "layl24", "ar": "ليل ٢٤", "en": "LAYL 24", "gar": "بريكس", "gen": "breaks", "oar": "المنامة", "oen": "Manama", "day": 2, "stage": "room", "start": "22:30", "end": "00:15", "img": null, "bioar": "اسم مستعار لاثنين لا يظهران على المسرح أبدًا، ويعزفان خلف ستارة سوداء. الصوت أهم من الصورة.", "bioen": "An alias for two people who never appear on stage and play behind a black curtain. The sound matters more than the picture."}, {"id": "reem", "ar": "ريم", "en": "REEM", "gar": "بوب", "gen": "pop", "oar": "جدة", "oen": "Jeddah", "day": 3, "stage": "main", "start": "17:15", "end": "18:15", "img": null, "bioar": "أول حفلة لها كانت على مسرح مدرسي، والآن تفتح ليلة الختام. أغانيها قصيرة، والكورس يأتي في الدقيقة الأولى دائمًا.", "bioen": "Her first show was a school stage; now she opens the closing night. Her songs are short, and the chorus always arrives inside the first minute."}, {"id": "jisr", "ar": "جسر", "en": "JISR", "gar": "إلكتروني", "gen": "electronic", "oar": "عمّان", "oen": "Amman", "day": 3, "stage": "main", "start": "18:45", "end": "19:45", "img": null, "bioar": "مشروع يعتمد على آلات صوتية معالجة حتى تفقد مصدرها. حفلاته أقرب إلى تركيب صوتي منه إلى حفلة.", "bioen": "A project that processes acoustic instruments until they lose their source. His shows are closer to sound installation than concert."}, {"id": "marwa", "ar": "مروة سعيد", "en": "MARWA SAID", "gar": "إندي عربي", "gen": "Arabic indie", "oar": "مسقط", "oen": "Muscat", "day": 3, "stage": "main", "start": "20:15", "end": "21:30", "img": "crowd-hands", "bioar": "تكتب بالعربية الفصحى وتغنيها كأنها عامية. فرقتها الرباعية هادئة على التسجيل وأعلى بكثير على المسرح.", "bioen": "She writes in formal Arabic and sings it like dialect. Her four-piece is quiet on record and much louder on stage."}, {"id": "alghurub", "ar": "الغروب", "en": "ALGHURUB", "gar": "روك", "gen": "stadium rock", "oar": "جدة", "oen": "Jeddah", "day": 3, "stage": "main", "start": "22:00", "end": "23:45", "img": "crowd-stage", "bioar": "أكبر فرقة روك في المدينة، وأكثرها رفضًا للمقابلات. عشرون سنة، وأربعة ألبومات، ولا صورة رسمية واحدة.", "bioen": "The city's biggest rock band and its most interview-shy. Twenty years, four albums, not one official photograph."}, {"id": "tihama", "ar": "تِهامة", "en": "TIHAMA", "gar": "فولك", "gen": "folk", "oar": "أبها", "oen": "Abha", "day": 3, "stage": "dune", "start": "17:45", "end": "18:45", "img": "dune", "bioar": "أربع نساء من الجبال الجنوبية يغنين أشعارًا محفوظة وأخرى يكتبنها. يعزفن على آلات بسيطة ويحفظن الصمت بين الأغاني.", "bioen": "Four women from the southern highlands singing poems they inherited and poems they write. Simple instruments, and silence kept between songs."}, {"id": "nour", "ar": "نور الدين", "en": "NOUR ELDIN", "gar": "دانسهول", "gen": "dancehall", "oar": "الخرطوم", "oen": "Khartoum", "day": 3, "stage": "dune", "start": "19:15", "end": "20:30", "img": null, "bioar": "صوت عالٍ وسريع، مبني على إيقاع الخرطوم مع بيس جامايكي. يقول إنه يحاول أن يجعل الناس يتحركون قبل أن يفكروا.", "bioen": "Loud and fast, built on Khartoum rhythm with a Jamaican bass. He says he is trying to make people move before they think."}, {"id": "suha", "ar": "سُهى", "en": "SUHA", "gar": "دريم بوب", "gen": "dream pop", "oar": "الكويت", "oen": "Kuwait City", "day": 3, "stage": "dune", "start": "21:00", "end": "22:15", "img": null, "bioar": "تستخدم الكثير من الريفيرب والقليل من الكلمات. تسمّي موسيقاها «أغاني للسيارة في الصيف».", "bioen": "Lots of reverb, very few words. She calls her music songs for driving in summer."}, {"id": "rasd", "ar": "رَصد", "en": "RASD", "gar": "إلكترو", "gen": "electro", "oar": "جدة", "oen": "Jeddah", "day": 3, "stage": "room", "start": "18:30", "end": "20:00", "img": "club-entrance", "bioar": "ثنائي يعزف على آلات من الثمانينيات مستوردة من سوق الجمعة. الصوت مشوّش ومقصود.", "bioen": "A duo playing eighties machines bought at the Friday market. The sound is distorted on purpose."}, {"id": "khayt", "ar": "خيط", "en": "KHAYT", "gar": "مينيمال", "gen": "minimal", "oar": "عمّان", "oen": "Amman", "day": 3, "stage": "room", "start": "20:30", "end": "22:00", "img": null, "bioar": "يعزف بأقل قدر ممكن: أربع طبقات، ولا شيء آخر. مجموعته في صدى مدتها ثلاث ساعات ولا تتغيّر فيها السرعة.", "bioen": "Plays with as little as possible: four layers, nothing else. His SADA set runs three hours without changing tempo."}, {"id": "alfajr", "ar": "الفجر", "en": "ALFAJR", "gar": "ترانس", "gen": "trance", "oar": "جدة", "oen": "Jeddah", "day": 3, "stage": "room", "start": "22:30", "end": "00:15", "img": null, "bioar": "اسمه يعني الفجر، وهو يغلق المهرجان كل سنة. يعزف حتى تُطفأ الأنوار، ثم يعزف عشر دقائق أخرى.", "bioen": "His name means dawn, and he closes the festival every year. He plays until the lights go down, then plays ten more minutes."}]</script>
+
+<div class="toast" id="toast" role="status" aria-live="polite" data-show="false"></div>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/schedule.js" defer></script>
+</body>
+</html>
