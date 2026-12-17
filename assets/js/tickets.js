@@ -45,13 +45,20 @@
       return opt ? opt.textContent : '';
     }
 
+    var DAY_LABELS = {
+      '1': ['الخميس ١١ مارس', 'Thursday 11 March'],
+      '2': ['الجمعة ١٢ مارس', 'Friday 12 March'],
+      '3': ['السبت ١٣ مارس', 'Saturday 13 March'],
+      'all': ['الأيام الثلاثة', 'All three days']
+    };
+
     function localiseOptions() {
       var sel = document.getElementById('co-day');
       if (!sel) return;
-      var L = S.lang();
+      var i = S.lang() === 'en' ? 1 : 0;
       Array.prototype.forEach.call(sel.options, function (o) {
-        var v = L === 'en' ? o.getAttribute('data-en') : o.getAttribute('data-ar');
-        if (v) o.textContent = v;
+        var v = DAY_LABELS[o.value];
+        if (v) o.textContent = v[i];
       });
     }
 
@@ -84,6 +91,7 @@
         var nameEl = card ? card.querySelector('.tier__name .' + S.lang()) : null;
         state.tierLabel = nameEl ? nameEl.textContent : state.tierId;
         state.qty = 1;
+        localiseOptions();
         var nameInput = document.getElementById('co-name');
         var emailInput = document.getElementById('co-email');
         if (nameInput) nameInput.value = '';
