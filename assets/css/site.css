@@ -706,3 +706,6 @@ html[dir="rtl"] .stat span { letter-spacing: .01em; }
 @media (max-width: 1080px) {
   body:has(.mobile-plan-bar[data-visible="true"]) .site-footer { padding-bottom: 96px; }
 }
+.by-amirx{margin:20px 0 0;font-family:var(--display);font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#A9A29A}
+.by-amirx a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(169,162,154,.4);transition:color .2s,border-color .2s}
+.by-amirx a:hover{color:var(--bone);border-bottom-color:currentColor}
